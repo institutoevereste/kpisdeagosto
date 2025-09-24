@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório Estratégico de Mídias - Agosto 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .kpi-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+    <div class="container mx-auto p-4 sm:p-6 md:p-8">
+        
+        <header class="mb-8 border-b pb-4">
+            <h1 class="text-3xl font-bold text-slate-900">Relatório Estratégico de Mídias</h1>
+            <p class="text-slate-500">Análise de Desempenho Focada em KPIs de Imagem – Agosto 2025</p>
+        </header>
+
+        <!-- KPIs de Reconhecimento de Marca (Awareness) -->
+        <section class="mb-10">
+            <div class="flex items-center mb-4">
+                <div class="bg-blue-100 p-2 rounded-full mr-3"><i data-lucide="megaphone" class="text-blue-600"></i></div>
+                <h2 class="text-2xl font-semibold text-slate-700">KPIs de Reconhecimento de Marca</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="kpi-card bg-white p-6 rounded-xl border border-slate-200">
+                    <p class="text-sm font-medium text-slate-500">Alcance Total</p>
+                    <p class="text-4xl font-bold mt-2">171.697</p>
+                    <p class="text-sm text-slate-400">Pessoas únicas impactadas (Instagram + Meta Ads)</p>
+                </div>
+                <div class="kpi-card bg-white p-6 rounded-xl border border-slate-200">
+                    <p class="text-sm font-medium text-slate-500">Impressões</p>
+                    <p class="text-4xl font-bold mt-2">211.342</p>
+                    <p class="text-sm text-slate-400">Total de vezes que o conteúdo foi exibido</p>
+                </div>
+                <div class="kpi-card bg-white p-6 rounded-xl border border-slate-200">
+                    <p class="text-sm font-medium text-slate-500">Crescimento da Audiência</p>
+                    <p class="text-4xl font-bold mt-2 text-emerald-600">+185</p>
+                    <p class="text-sm text-slate-400">Novos seguidores no Instagram</p>
+                </div>
+                <div class="kpi-card bg-white p-6 rounded-xl border border-slate-200 md:col-span-2 lg:col-span-3">
+                    <h3 class="text-lg font-bold mb-4">Evolução de Seguidores (Instagram)</h3>
+                    <div class="w-full h-64"><canvas id="followersChart"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KPIs de Engajamento -->
+        <section class="mb-10">
+             <div class="flex items-center mb-4">
+                <div class="bg-pink-100 p-2 rounded-full mr-3"><i data-lucide="heart-handshake" class="text-pink-600"></i></div>
+                <h2 class="text-2xl font-semibold text-slate-700">KPIs de Engajamento</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="kpi-card bg-white p-6 rounded-xl border border-slate-200">
+                    <p class="text-sm font-medium text-slate-500">Interações Totais (Instagram)</p>
+                    <p class="text-4xl font-bold mt-2">1.875</p>
+                    <p class="text-sm text-slate-400">Curtidas, comentários, salvos e shares</p>
+                </div>
+                <div class="kpi-card bg-white p-6 rounded-xl border border-slate-200">
+                    <p class="text-sm font-medium text-slate-500">Taxa de Engajamento</p>
+                    <p class="text-4xl font-bold mt-2">1.11%</p>
+                    <p class="text-sm text-slate-400">Sobre o alcance no Instagram</p>
+                </div>
+                 <div class="kpi-card bg-white p-6 rounded-xl border border-slate-200">
+                    <p class="text-sm font-medium text-slate-500">Duração Média de Vídeo</p>
+                    <p class="text-4xl font-bold mt-2">00:07</p>
+                    <p class="text-sm text-slate-400">Retenção da audiência</p>
+                </div>
+                <div class="kpi-card bg-white p-6 rounded-xl border border-slate-200 md:col-span-2 lg:col-span-3">
+                    <h3 class="text-lg font-bold mb-4">Distribuição de Interações por Conteúdo (Instagram)</h3>
+                    <div class="w-full h-64"><canvas id="interactionsChart"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KPIs de Conversão / Relacionamento -->
+        <section class="mb-10">
+             <div class="flex items-center mb-4">
+                <div class="bg-emerald-100 p-2 rounded-full mr-3"><i data-lucide="check-circle" class="text-emerald-600"></i></div>
+                <h2 class="text-2xl font-semibold text-slate-700">KPIs de Conversão e Relacionamento</h2>
+            </div>
+             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="kpi-card bg-white p-6 rounded-xl border border-slate-200">
+                    <p class="text-sm font-medium text-slate-500">Cliques para o Site</p>
+                    <p class="text-4xl font-bold mt-2">14</p>
+                    <p class="text-sm text-slate-400">Vindos do Google Meu Negócio</p>
+                </div>
+                <div class="kpi-card bg-white p-6 rounded-xl border border-slate-200">
+                    <p class="text-sm font-medium text-slate-500">Solicitações de Rota</p>
+                    <p class="text-4xl font-bold mt-2">121</p>
+                    <p class="text-sm text-slate-400">Interesse em visitar o local (Google)</p>
+                </div>
+                <div class="kpi-card bg-white p-6 rounded-xl border border-slate-200">
+                    <p class="text-sm font-medium text-slate-500">Investimento</p>
+                    <p class="text-4xl font-bold mt-2">R$ 1.250</p>
+                    <p class="text-sm text-slate-400">Total investido em mídia paga</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- KPIs de Autoridade e Reputação -->
+        <section>
+            <div class="flex items-center mb-4">
+                <div class="bg-amber-100 p-2 rounded-full mr-3"><i data-lucide="shield-check" class="text-amber-600"></i></div>
+                <h2 class="text-2xl font-semibold text-slate-700">Métricas Avançadas (Próximos Passos)</h2>
+            </div>
+            <div class="bg-white p-6 rounded-xl border border-slate-200">
+                <p class="mb-4">Os KPIs de **Autoridade, Reputação e Impacto** são cruciais para medir a influência do instituto. Eles exigem métodos de coleta de dados diferentes dos relatórios de redes sociais:</p>
+                <ul class="list-disc list-inside space-y-2 text-slate-600">
+                    <li><b>Autoridade e Reputação:</b> Podem ser medidos através de ferramentas de monitoramento de mídia para rastrear menções espontâneas, análise de sentimento e qualidade dos backlinks.</li>
+                    <li><b>Conversões Estratégicas:</b> Acompanhar o número de convites para palestras, propostas de parcerias e crescimento da base de contatos (CRM/Mailing) pode ser feito com planilhas ou sistemas internos.</li>
+                    <li><b>Impacto e Percepção:</b> Requerem pesquisas qualitativas e quantitativas (como NPS - Net Promoter Score) para avaliar a percepção de valor e confiança na marca.</li>
+                </ul>
+                <p class="mt-4 font-semibold">Recomendação: Iniciar o monitoramento manual de menções e parcerias como um primeiro passo para enriquecer a análise de reputação.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Gráfico de Crescimento de Seguidores
+        const followersCtx = document.getElementById('followersChart').getContext('2d');
+        new Chart(followersCtx, {
+            type: 'line',
+            data: {
+                labels: ['01 Ago', '10 Ago', '20 Ago', '31 Ago'],
+                datasets: [{
+                    label: 'Nº de Seguidores',
+                    data: [6842, 6910, 6975, 7027], // 7027 - 185 = 6842
+                    fill: true,
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    borderColor: 'rgba(59, 130, 246, 1)',
+                    tension: 0.3,
+                    pointBackgroundColor: 'rgba(59, 130, 246, 1)',
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: false } }
+            }
+        });
+
+        // Gráfico de Interações
+        const interactionsCtx = document.getElementById('interactionsChart').getContext('2d');
+        new Chart(interactionsCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Postagens no Feed', 'Reels'],
+                datasets: [
+                    { label: 'Curtidas', data: [135, 465], backgroundColor: 'rgba(236, 72, 153, 0.7)' },
+                    { label: 'Comentários', data: [5, 97], backgroundColor: 'rgba(59, 130, 246, 0.7)' },
+                    { label: 'Compartilhamentos', data: [11, 286], backgroundColor: 'rgba(168, 85, 247, 0.7)' },
+                    { label: 'Salvamentos', data: [3, 13], backgroundColor: 'rgba(251, 191, 36, 0.7)' },
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom' } },
+                scales: { 
+                    x: { stacked: true },
+                    y: { stacked: true, beginAtZero: true } 
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
